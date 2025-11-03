@@ -1,0 +1,57 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+model Employee {
+  id         String   @id @default(auto()) @map("_id") @db.ObjectId
+  name       String
+  email      String   @unique
+  phone      String
+  team       String
+  status     Status
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+  deleted_at DateTime?
+
+  @@map("employees")
+}
+
+enum Status {
+  Active
+  Inactive
+}
+
+model Asset {
+  id                   String    @id @default(auto()) @map("_id") @db.ObjectId
+  name                 String
+  description          String
+  type                 AssetType
+  serial_no            String
+  device_assignment_id String?   @db.ObjectId
+  assignee             String
+  created_at           DateTime  @default(now())
+  updated_at           DateTime  @updatedAt
+  deleted_at           DateTime? 
+}
+
+enum AssetType {
+  Mobile
+  Watch
+  Tab
+  MacMini
+  Laptop
+}
+
+
+
